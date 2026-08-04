@@ -32,7 +32,7 @@ local function normal_move(move_fn, with_indent)
         -- Fold every step of a counted move (`3<A-j>`) into ONE undo block, so a single `u` reverts the whole
         -- gesture — matching native `:m .+3`. Each step's `nvim_buf_set_lines` would otherwise be its own block.
         if i > 1 then
-            pcall(vim.cmd, "undojoin")
+            pcall(vim.cmd.undojoin)
         end
         local moved = move_fn("n")
         if with_indent and moved then
@@ -43,7 +43,7 @@ local function normal_move(move_fn, with_indent)
             -- undojoin folds the `==` into the move's own undo block.
             local row = api.nvim_win_get_cursor(0)[1]
             local indent_before = fn.indent(row)
-            pcall(vim.cmd, "undojoin")
+            pcall(vim.cmd.undojoin)
             vim.cmd("normal! ==")
             local indent_after = fn.indent(row)
             local col = math.max(1, state.column + (indent_after - indent_before))
@@ -71,7 +71,7 @@ local function visual_move(line_fn, char_fn, with_indent)
         vim.cmd("silent! normal! gv")
         -- One undo block for the whole counted block-move (see normal_move).
         if i > 1 then
-            pcall(vim.cmd, "undojoin")
+            pcall(vim.cmd.undojoin)
         end
         mode = vim.api.nvim_get_mode().mode
         if mode == "V" then
@@ -84,7 +84,7 @@ local function visual_move(line_fn, char_fn, with_indent)
         end
     end
     if with_indent and moved then
-        pcall(vim.cmd, "undojoin")
+        pcall(vim.cmd.undojoin)
         vim.cmd("normal! ==")
         vim.cmd("normal! gv")
     end
