@@ -22,10 +22,12 @@ function M.check()
     local health = vim.health
     health.start("lvim-move")
 
-    if vim.fn.has("nvim-0.10") == 1 then
-        health.ok("Neovim >= 0.10")
+    -- 0.12, not the 0.10 its own APIs (getcharpos, ModeChanged, winhl) would need: the declared dependency
+    -- lvim-utils requires 0.12, so on anything older the plugin cannot load whatever this check said.
+    if vim.fn.has("nvim-0.12") == 1 then
+        health.ok("Neovim >= 0.12")
     else
-        health.error("Neovim >= 0.10 is required (getcharpos, ModeChanged, winhl)")
+        health.error("Neovim >= 0.12 is required (lvim-utils requires it)")
     end
 
     -- lvim-utils: the shared merge + palette-driven self-theming (declared dependency).

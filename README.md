@@ -16,7 +16,7 @@ Move lines and character selections in any direction in Neovim.
 
 ## Installation
 
-Requires Neovim >= 0.10 and [lvim-utils](https://github.com/lvim-tech/lvim-utils).
+Requires Neovim >= 0.12 and [lvim-utils](https://github.com/lvim-tech/lvim-utils).
 
 ### lvim-installer (recommended)
 
