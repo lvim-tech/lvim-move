@@ -34,7 +34,7 @@ function M.check()
     if ok_utils and ok_hl and type(hl.bind) == "function" then
         health.ok("lvim-utils found (shared merge + palette self-theming)")
     else
-        health.warn("lvim-utils not found — using vim.tbl_deep_extend + a plain highlight fallback")
+        health.warn("lvim-utils not found — using the built-in in-place merge + a plain highlight fallback")
     end
 
     -- The move highlight group must resolve to something visible, or the selection loses its colour while moving.

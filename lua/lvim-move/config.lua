@@ -1,5 +1,5 @@
 -- lvim-move.config: the LIVE configuration for lvim-move. setup() merges the user's opts into THIS table in
--- place (via lvim-utils.utils.merge, or vim.tbl_deep_extend when lvim-utils is absent); every reader does
+-- place (via lvim-utils.utils.merge, or its own in-place merge when lvim-utils is absent); every reader does
 -- `require("lvim-move.config")` and sees the effective values. Runtime state lives in lvim-move.state, never
 -- here.
 --

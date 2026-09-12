@@ -1,6 +1,7 @@
 -- lvim-move: move lines and character selections up / down / left / right, in normal and visual mode. The
--- public entry point: setup() merges the user's opts into the live config (via the shared lvim-utils.utils.merge
--- when present, else vim.tbl_deep_extend), self-themes the default move highlight from the lvim-utils palette,
+-- public entry point: setup() merges the user's opts into the live config IN PLACE (via the shared
+-- lvim-utils.utils.merge when present, else its own in-place merge — never a merged copy, since every module
+-- reads the same config table), self-themes the default move highlight from the lvim-utils palette,
 -- and binds the eight keymaps. Every action is also exposed on lvim-move.actions for manual mapping. The move
 -- LOGIC lives in move.lines (linewise) + move.characters (charwise); the pre/post steps in actions; the cursor
 -- and highlight helpers in utils. Fold-aware (opens a fold instead of moving) and cursor-column preserving.
