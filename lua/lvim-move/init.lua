@@ -66,8 +66,19 @@ M.setup = function(user_config)
     if ok_utils and uu.merge then
         uu.merge(config, user_config or {})
     elseif user_config then
-        ---@diagnostic disable-next-line: cast-local-type
-        config = vim.tbl_deep_extend("force", config, user_config)
+        -- IN PLACE, like the shared merge: every module holds `require("lvim-move.config")` — the
+        -- same table — so rebinding this local to a merged copy left actions/utils reading the
+        -- defaults while only this file saw the user's options.
+        local function merge(target, opts)
+            for k, v in pairs(opts) do
+                if type(v) == "table" and type(target[k]) == "table" and not vim.islist(v) then
+                    merge(target[k], v)
+                else
+                    target[k] = v
+                end
+            end
+        end
+        merge(config, user_config)
     end
     utils.apply_hl()
     set_maps()
