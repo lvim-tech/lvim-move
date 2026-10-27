@@ -38,14 +38,15 @@ local function normal_move(move_fn, with_indent)
         if with_indent and moved then
             -- The primitive left the cursor on the moved line at the preserved (character) column; a bare `==`
             -- would jump it to first-non-blank, discarding that column (the plugin's advertised "cursor-column
-            -- preserving"). So re-apply the column AFTER the reindent, shifted by the indent delta (in display
-            -- cells; the leading indent is whitespace, 1 cell = 1 char) so it stays over the SAME character.
-            -- undojoin folds the `==` into the move's own undo block.
+            -- preserving"). So re-apply the column AFTER the reindent, shifted by the indent delta so it stays
+            -- over the SAME character. The delta is counted in CHARACTERS, not in display cells: a tab is one
+            -- character and `tabstop` cells, so cells moved the cursor `tabstop` columns per tab on a
+            -- tab-indented file. undojoin folds the `==` into the move's own undo block.
             local row = api.nvim_win_get_cursor(0)[1]
-            local indent_before = fn.indent(row)
+            local indent_before = utils.indent_chars(row)
             pcall(vim.cmd.undojoin)
             vim.cmd("normal! ==")
-            local indent_after = fn.indent(row)
+            local indent_after = utils.indent_chars(row)
             local col = math.max(1, state.column + (indent_after - indent_before))
             fn.setcursorcharpos(row, col)
         end

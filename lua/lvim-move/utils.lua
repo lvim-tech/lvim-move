@@ -45,6 +45,20 @@ function M.cursor_position()
     state.column = vim.fn.getcursorcharpos()[3]
 end
 
+--- The leading whitespace of a line, counted in CHARACTERS.
+---
+--- `indent()` and `shiftwidth()` both answer in display CELLS, and the cursor column this plugin
+--- preserves is a CHARACTER column. The two are the same number only when the indent is spaces:
+--- one tab is one character and `tabstop` cells, so measuring an indent change in cells moved the
+--- cursor by `tabstop` per tab instead of by one, and a tab-indented file lost the column the
+--- plugin exists to keep. Measuring the whitespace itself is right for tabs, spaces and a mix.
+---@param row integer  1-based line number
+---@return integer chars
+function M.indent_chars(row)
+    local line = api.nvim_buf_get_lines(0, row - 1, row, false)[1] or ""
+    return vim.fn.strchars(line:match("^%s*") or "")
+end
+
 --- Remap Visual → `config.move_hl` for the current window so the block/chars being moved get a distinct
 --- colour, and restore the previous winhl once visual mode ends. No-op when `enable_move_hl` is off or the
 --- selection was already dropped by the time the deferred callback runs.

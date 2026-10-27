@@ -8,6 +8,7 @@
 ---@module "lvim-move.move.lines"
 
 local state = require("lvim-move.state")
+local utils = require("lvim-move.utils")
 
 local api = vim.api
 local fn = vim.fn
@@ -129,8 +130,12 @@ M.left = function(mode)
         if fn.foldclosed(current_line) > -1 then
             vim.cmd("silent! normal! zv")
         else
+            -- How far the cursor follows is how much whitespace actually left the line, in
+            -- CHARACTERS: `shiftwidth()` is a count of display cells, and with 'noexpandtab' one
+            -- dedent removes a single tab character however many cells it was worth.
+            local before = utils.indent_chars(current_line)
             vim.cmd("normal! <<")
-            local col = math.max(1, state.column - fn.shiftwidth())
+            local col = math.max(1, state.column - (before - utils.indent_chars(current_line)))
             fn.setcursorcharpos(current_line, col)
         end
     elseif mode == "V" then
@@ -155,8 +160,10 @@ M.right = function(mode)
         if fn.foldclosed(current_line) > -1 then
             vim.cmd("silent! normal! zv")
         else
+            -- See M.left: the column follows the whitespace in CHARACTERS, not in cells.
+            local before = utils.indent_chars(current_line)
             vim.cmd("normal! >>")
-            fn.setcursorcharpos(current_line, state.column + fn.shiftwidth())
+            fn.setcursorcharpos(current_line, state.column + (utils.indent_chars(current_line) - before))
         end
     elseif mode == "V" then
         local start_line = fn.getpos("'<")[2]
