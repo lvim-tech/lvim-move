@@ -1,6 +1,6 @@
 -- lvim-move: move lines and character selections up / down / left / right, in normal and visual mode. The
 -- public entry point: setup() merges the user's opts into the live config IN PLACE (via the shared
--- lvim-utils.utils.merge when present, else its own in-place merge — never a merged copy, since every module
+-- lvim-utils.utils.merge — never a merged copy, since every module
 -- reads the same config table), self-themes the default move highlight from the lvim-utils palette,
 -- and binds the eight keymaps. Every action is also exposed on lvim-move.actions for manual mapping. The move
 -- LOGIC lives in move.lines (linewise) + move.characters (charwise); the pre/post steps in actions; the cursor
@@ -12,9 +12,8 @@ local config = require("lvim-move.config")
 local utils = require("lvim-move.utils")
 local actions = require("lvim-move.actions")
 
--- shared merge (clean array REPLACE) when lvim-utils is installed; a graceful fallback keeps lvim-move usable
--- standalone. lvim-utils is a declared dependency (palette + merge) — see :checkhealth lvim-move.
-local ok_utils, uu = pcall(require, "lvim-utils.utils")
+-- shared merge (clean array REPLACE)
+local uu = require("lvim-utils.utils")
 
 local M = {}
 
@@ -64,23 +63,8 @@ end
 ---@param user_config? LvimMoveConfig  partial overrides; anything omitted keeps its default
 ---@return nil
 M.setup = function(user_config)
-    if ok_utils and uu.merge then
-        uu.merge(config, user_config or {})
-    elseif user_config then
-        -- IN PLACE, like the shared merge: every module holds `require("lvim-move.config")` — the
-        -- same table — so rebinding this local to a merged copy left actions/utils reading the
-        -- defaults while only this file saw the user's options.
-        local function merge(target, opts)
-            for k, v in pairs(opts) do
-                if type(v) == "table" and type(target[k]) == "table" and not vim.islist(v) then
-                    merge(target[k], v)
-                else
-                    target[k] = v
-                end
-            end
-        end
-        merge(config, user_config)
-    end
+    -- IN PLACE: every module holds `require("lvim-move.config")`, the same table.
+    uu.merge(config, user_config or {})
     utils.apply_hl()
     set_maps()
 end

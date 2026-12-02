@@ -20,20 +20,15 @@ local prev_winhl_by_win = {}
 
 --- Self-theme the DEFAULT move highlight group ("LvimMoveHL") from the lvim-utils palette — a blue tinted
 --- toward the background, re-applied automatically on every theme change (via highlight.bind). Applied with
---- `default = true`, so a colorscheme or the user can still override it. When lvim-utils is absent the plugin
---- falls back to a plain distinct link so the moved selection still shows a colour. A custom `move_hl` group is
---- the user's to define. Call once from setup().
+--- `default = true`, so a colorscheme or the user can still override it.
+--- A custom `move_hl` group is the user's to define. Call once from setup().
 ---@return nil
 function M.apply_hl()
-    local ok, hl = pcall(require, "lvim-utils.highlight")
-    if ok and type(hl.bind) == "function" then
-        hl.bind(function(colors)
-            local c = colors or require("lvim-utils.colors")
-            return { LvimMoveHL = { bg = hl.blend(c.blue, c.bg, 0.3) } }
-        end)
-    else
-        api.nvim_set_hl(0, "LvimMoveHL", { link = "IncSearch", default = true })
-    end
+    local hl = require("lvim-utils.highlight")
+    hl.bind(function(colors)
+        local c = colors or require("lvim-utils.colors")
+        return { LvimMoveHL = { bg = hl.blend(c.blue, c.bg, 0.3) } }
+    end)
 end
 
 --- Capture the current cursor column into state, so a vertical move can restore it on the moved line

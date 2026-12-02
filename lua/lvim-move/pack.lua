@@ -3,8 +3,8 @@
 ---@module "lvim-move.pack"
 
 return {
-    requires = {},
-    optional = {
+    requires = {
         "lvim-tech/lvim-utils",
     },
+    optional = {},
 }
