@@ -30,6 +30,8 @@ lvim-installer installs plugins through Neovim's built-in `vim.pack`, so no exte
 
 ### Native (vim.pack)
 
+lvim-pack reads `lua/lvim-move/pack.lua` and installs the required plugins by itself; other plugin managers do not, so list them.
+
 ```lua
 vim.pack.add({
     { src = "https://github.com/lvim-tech/lvim-utils" },
@@ -84,7 +86,7 @@ While a visual move is active, `Visual` is remapped (via `winhighlight`) to the 
 (`LvimMoveHL` by default) so the moved selection gets a distinct color; it is restored when you leave
 visual mode.
 
-With **lvim-utils** installed, `LvimMoveHL` is **self-themed** from the shared palette (a blue tinted
+`LvimMoveHL` is **self-themed** from the shared palette (a blue tinted
 toward the background) and tracks colorscheme changes automatically — no setup needed. It is defined with
 `default`, so your colorscheme or config can still override it:
 

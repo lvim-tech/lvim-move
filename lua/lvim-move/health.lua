@@ -30,13 +30,13 @@ function M.check()
         health.error("Neovim >= 0.12 is required (lvim-utils requires it)")
     end
 
-    -- lvim-utils: the shared merge + palette-driven self-theming (declared dependency).
+    -- lvim-utils: the shared merge + palette-driven self-theming (required).
     local ok_utils = pcall(require, "lvim-utils.utils")
     local ok_hl, hl = pcall(require, "lvim-utils.highlight")
     if ok_utils and ok_hl and type(hl.bind) == "function" then
         health.ok("lvim-utils found (shared merge + palette self-theming)")
     else
-        health.warn("lvim-utils not found — using the built-in in-place merge + a plain highlight fallback")
+        health.error("lvim-utils not found — required: shared merge + palette self-theming")
     end
 
     -- The move highlight group must resolve to something visible, or the selection loses its colour while moving.
@@ -50,7 +50,7 @@ function M.check()
             health.ok(("move highlight '%s' is defined"):format(config.move_hl))
         else
             health.warn(
-                ("move highlight '%s' is not defined — the selection will lose its colour while moving; define it or install lvim-utils"):format(
+                ("move highlight '%s' is not defined — the selection will lose its colour while moving; define it"):format(
                     config.move_hl
                 )
             )

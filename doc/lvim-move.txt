@@ -26,8 +26,16 @@ selection up / down / left / right.
   - The moved selection is highlighted while the move is active
     (|lvim-move-highlight|).
 
-lvim-move depends on lvim-utils for the shared option-merge and the palette that
-self-themes its highlight; it degrades gracefully when lvim-utils is absent.
+Requirements: Neovim >= 0.12 and lvim-utils (the shared option-merge and the
+palette that self-themes the highlight). Install with lvim-installer or
+natively: >lua
+    vim.pack.add({
+        { src = "https://github.com/lvim-tech/lvim-utils" },
+        { src = "https://github.com/lvim-tech/lvim-move" },
+    })
+<
+lvim-pack reads `lua/lvim-move/pack.lua` and installs the required plugins by itself;
+other plugin managers do not, so list them.
 
 ==============================================================================
 2. SETUP                                                  *lvim-move-setup*
@@ -115,7 +123,7 @@ LvimMoveHL        The selection colour WHILE a visual move is active. lvim-move
                   remaps `Visual` to this group with 'winhighlight' for the
                   duration of the move, then restores it on leaving visual mode.
 
-When lvim-utils is installed the default `LvimMoveHL` is self-themed from the
+The default `LvimMoveHL` is self-themed from the
 palette (a blue tinted toward the background) and tracks colorscheme changes
 automatically — while still being overridable (it is defined with `default`).
 
